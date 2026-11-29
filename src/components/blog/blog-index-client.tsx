@@ -21,6 +21,7 @@ export interface MDXPostSerialized {
     descriptionHe?: string;
     tags: string[];
     featured_image?: string;
+    imageAlt?: string;
     author?: string;
     /**
      * Optional locale restriction. When set, post shows only on matching locale's
@@ -157,7 +158,7 @@ export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
                   <div className="relative w-full aspect-video overflow-hidden">
                     <Image
                       src={post.frontmatter.featured_image}
-                      alt={getTitle(post)}
+                      alt={post.frontmatter.imageAlt ?? getTitle(post)}
                       fill
                       className="object-cover transition-transform duration-200 group-hover:scale-105 group-focus-within:scale-105"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

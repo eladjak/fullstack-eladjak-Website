@@ -1,4 +1,4 @@
-import { getAllMDXPosts } from '@/lib/mdx';
+import { getAllBlogPosts, isPublishedPost } from '@/lib/published-blog';
 import BlogIndexClient, {
   type MDXPostSerialized,
 } from '@/components/blog/blog-index-client';
@@ -8,22 +8,23 @@ import BlogIndexClient, {
 // fetched `/api/blog/posts` in a `useEffect`, shipping an empty shell + spinner
 // to crawlers. Now the post list is server-rendered; only tag/locale filtering
 // is client-side (in BlogIndexClient).
-export default function BlogPage() {
-  const posts: MDXPostSerialized[] = getAllMDXPosts().map(
-    ({ slug, frontmatter, readingTime }) => ({
-      slug,
+export default async function BlogPage() {
+  const posts: MDXPostSerialized[] = (await getAllBlogPosts()).map(
+    (post) => ({
+      slug: post.slug,
       frontmatter: {
-        title: frontmatter.title,
-        titleHe: frontmatter.titleHe,
-        date: frontmatter.date,
-        description: frontmatter.description,
-        descriptionHe: frontmatter.descriptionHe,
-        tags: frontmatter.tags ?? [],
-        featured_image: frontmatter.featured_image,
-        author: frontmatter.author,
-        locale: frontmatter.locale,
+        title: post.frontmatter.title,
+        titleHe: post.frontmatter.titleHe,
+        date: post.frontmatter.date,
+        description: post.frontmatter.description,
+        descriptionHe: post.frontmatter.descriptionHe,
+        tags: post.frontmatter.tags ?? [],
+        featured_image: post.frontmatter.featured_image,
+        imageAlt: isPublishedPost(post) ? post.imageAlt : undefined,
+        author: post.frontmatter.author,
+        locale: post.frontmatter.locale,
       },
-      readingTime,
+      readingTime: post.readingTime,
     })
   );
 

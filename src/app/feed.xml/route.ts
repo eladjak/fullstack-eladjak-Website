@@ -1,17 +1,22 @@
-import { getAllMDXPosts } from '@/lib/mdx';
+import { getAllBlogPosts } from '@/lib/published-blog';
+
+function escapeXml(text: string): string {
+  return text.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
 export async function GET() {
-  const posts = getAllMDXPosts();
+  const posts = await getAllBlogPosts();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://fullstack-eladjak.co.il';
 
   const rssItems = posts.map(post => `
     <item>
-      <title><![CDATA[${post.frontmatter.title}]]></title>
+      <title>${escapeXml(post.frontmatter.title)}</title>
       <link>${siteUrl}/blog/${post.slug}</link>
       <guid isPermaLink="true">${siteUrl}/blog/${post.slug}</guid>
-      <description><![CDATA[${post.frontmatter.description}]]></description>
+      <description>${escapeXml(post.frontmatter.description)}</description>
       <pubDate>${new Date(post.frontmatter.date).toUTCString()}</pubDate>
-      ${post.frontmatter.tags.map(tag => `<category>${tag}</category>`).join('\n      ')}
+      ${post.frontmatter.tags.map(tag => `<category>${escapeXml(tag)}</category>`).join('\n      ')}
     </item>`).join('');
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
@@ -29,7 +34,7 @@ export async function GET() {
   return new Response(rss, {
     headers: {
       'Content-Type': 'application/xml',
-      'Cache-Control': 'public, max-age=3600',
+      'Cache-Control': 'public, max-age=60',
     },
   });
 }
