@@ -1,13 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, Clock, Tag } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useLocale } from '@/components/providers/locale-provider';
-import { ScrollAnimate } from '@/components/ui/scroll-animate';
 import { TagBadge } from '@/components/ui/tag-badge';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 
@@ -91,49 +89,45 @@ export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
 
   return (
     <div className="container mx-auto px-4 py-12">
-      <ScrollAnimate>
-        <div className="mb-12 text-center">
-          <h1 className="wow-title wow-title--center text-4xl font-bold mb-4 text-glow">{t('title')}</h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {t('subtitle')}
-          </p>
-        </div>
-      </ScrollAnimate>
+      <div className="mb-12 text-center">
+        <h1 className="wow-title wow-title--center text-4xl font-bold mb-4 text-glow">{t('title')}</h1>
+        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          {t('subtitle')}
+        </p>
+      </div>
 
       {/* Tag Filters */}
       {allTags.length > 0 && (
-        <ScrollAnimate delay={0.05}>
-          <div className="flex flex-wrap gap-2 justify-center mb-10">
+        <div className="flex flex-wrap gap-2 justify-center mb-10">
+          <button
+            type="button"
+            onClick={() => setSelectedTag(null)}
+            aria-pressed={selectedTag === null}
+            className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-sm font-medium transition-[color,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+              selectedTag === null
+                ? 'bg-primary text-primary-foreground border-primary'
+                : 'bg-primary/10 text-primary border-transparent hover:bg-primary/15'
+            }`}
+          >
+            <Tag className="h-3 w-3" />
+            {t('allPosts')}
+          </button>
+          {allTags.map(tag => (
             <button
               type="button"
-              onClick={() => setSelectedTag(null)}
-              aria-pressed={selectedTag === null}
+              key={tag}
+              onClick={() => setSelectedTag(tag === selectedTag ? null : tag)}
+              aria-pressed={selectedTag === tag}
               className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-sm font-medium transition-[color,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
-                selectedTag === null
+                selectedTag === tag
                   ? 'bg-primary text-primary-foreground border-primary'
                   : 'bg-primary/10 text-primary border-transparent hover:bg-primary/15'
               }`}
             >
-              <Tag className="h-3 w-3" />
-              {t('allPosts')}
+              {tag}
             </button>
-            {allTags.map(tag => (
-              <button
-                type="button"
-                key={tag}
-                onClick={() => setSelectedTag(tag === selectedTag ? null : tag)}
-                aria-pressed={selectedTag === tag}
-                className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-sm font-medium transition-[color,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
-                  selectedTag === tag
-                    ? 'bg-primary text-primary-foreground border-primary'
-                    : 'bg-primary/10 text-primary border-transparent hover:bg-primary/15'
-                }`}
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
-        </ScrollAnimate>
+          ))}
+        </div>
       )}
 
       {/* Posts Grid */}
@@ -143,82 +137,74 @@ export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
         </div>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredPosts.map((post, index) => (
-            <motion.div
-              key={post.slug}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.2, delay: Math.min(index * 0.05, 0.3) }}
-            >
-              <Card className="wow-card group overflow-hidden h-full flex flex-col">
-                {/* Featured Image, render real image only when not a duplicate.
-                    Duplicates and missing images fall back to a gradient placeholder. */}
-                {imageUsage.get(post.slug) && post.frontmatter.featured_image ? (
-                  <div className="relative w-full aspect-video overflow-hidden">
-                    <Image
-                      src={post.frontmatter.featured_image}
-                      alt={post.frontmatter.imageAlt ?? getTitle(post)}
-                      fill
-                      className="object-cover transition-transform duration-200 group-hover:scale-105 group-focus-within:scale-105"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      loading="lazy"
-                    />
-                  </div>
-                ) : (
-                  <div
-                    className="relative w-full aspect-video overflow-hidden bg-gradient-to-br from-primary/30 via-primary/10 to-secondary/20 flex items-center justify-center"
-                    aria-hidden="true"
-                  >
-                    <Tag className="h-10 w-10 text-primary/40 wow-icon" />
-                  </div>
-                )}
-                <CardHeader>
-                  <div className="space-y-2">
-                    <h2 className="text-xl font-bold group-hover:text-primary group-focus-within:text-primary transition-colors">
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                      >
-                        {getTitle(post)}
-                      </Link>
-                    </h2>
-                    <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                      <div className="flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5" />
-                        <time dateTime={post.frontmatter.date}>
-                          {new Date(post.frontmatter.date).toLocaleDateString(
-                            locale === 'he' ? 'he-IL' : 'en-US',
-                            { year: 'numeric', month: 'short', day: 'numeric' }
-                          )}
-                        </time>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5" />
-                        <span>
-                          {post.readingTime} {t('minRead')}
-                        </span>
-                      </div>
+          {filteredPosts.map((post) => (
+            <Card key={post.slug} className="wow-card group overflow-hidden h-full flex flex-col">
+              {/* Featured Image, render real image only when not a duplicate.
+                  Duplicates and missing images fall back to a gradient placeholder. */}
+              {imageUsage.get(post.slug) && post.frontmatter.featured_image ? (
+                <div className="relative w-full aspect-video overflow-hidden">
+                  <Image
+                    src={post.frontmatter.featured_image}
+                    alt={post.frontmatter.imageAlt ?? getTitle(post)}
+                    fill
+                    className="object-cover transition-transform duration-200 group-hover:scale-105 group-focus-within:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <div
+                  className="relative w-full aspect-video overflow-hidden bg-gradient-to-br from-primary/30 via-primary/10 to-secondary/20 flex items-center justify-center"
+                  aria-hidden="true"
+                >
+                  <Tag className="h-10 w-10 text-primary/40 wow-icon" />
+                </div>
+              )}
+              <CardHeader>
+                <div className="space-y-2">
+                  <h2 className="text-xl font-bold group-hover:text-primary group-focus-within:text-primary transition-colors">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    >
+                      {getTitle(post)}
+                    </Link>
+                  </h2>
+                  <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                    <div className="flex items-center gap-1">
+                      <Calendar className="h-3.5 w-3.5" />
+                      <time dateTime={post.frontmatter.date}>
+                        {new Date(post.frontmatter.date).toLocaleDateString(
+                          locale === 'he' ? 'he-IL' : 'en-US',
+                          { year: 'numeric', month: 'short', day: 'numeric' }
+                        )}
+                      </time>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-3.5 w-3.5" />
+                      <span>
+                        {post.readingTime} {t('minRead')}
+                      </span>
                     </div>
                   </div>
-                </CardHeader>
-                <CardContent className="flex-1">
-                  <p className="text-muted-foreground line-clamp-3">
-                    {getDescription(post)}
-                  </p>
-                </CardContent>
-                <CardFooter className="flex flex-wrap gap-2">
-                  {post.frontmatter.tags.slice(0, 3).map(tag => (
-                    <TagBadge key={tag} tag={tag} variant="default" showIcon={false} />
-                  ))}
-                  {post.frontmatter.tags.length > 3 && (
-                    <span className="text-xs text-muted-foreground">
-                      +{post.frontmatter.tags.length - 3}
-                    </span>
-                  )}
-                </CardFooter>
-              </Card>
-            </motion.div>
+                </div>
+              </CardHeader>
+              <CardContent className="flex-1">
+                <p className="text-muted-foreground line-clamp-3">
+                  {getDescription(post)}
+                </p>
+              </CardContent>
+              <CardFooter className="flex flex-wrap gap-2">
+                {post.frontmatter.tags.slice(0, 3).map(tag => (
+                  <TagBadge key={tag} tag={tag} variant="default" showIcon={false} />
+                ))}
+                {post.frontmatter.tags.length > 3 && (
+                  <span className="text-xs text-muted-foreground">
+                    +{post.frontmatter.tags.length - 3}
+                  </span>
+                )}
+              </CardFooter>
+            </Card>
           ))}
         </div>
       )}

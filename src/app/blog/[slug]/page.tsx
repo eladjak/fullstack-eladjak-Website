@@ -126,6 +126,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       />
       <article
         lang={plaintext ? 'he' : undefined}
+        data-hub-published={plaintext ? 'true' : undefined}
         dir={plaintext ? 'rtl' : undefined}
         className="container mx-auto px-4 py-12 max-w-4xl"
       >
