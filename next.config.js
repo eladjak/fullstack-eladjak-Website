@@ -8,6 +8,12 @@ const config = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     remotePatterns: [
+      ...['jpg', 'png', 'webp'].map((extension) => ({
+        protocol: 'https',
+        hostname: 'raw.githubusercontent.com',
+        pathname: `/eladjak/fullstack-eladjak-Website/hub-published-blog/images/*.${extension}`,
+        search: '',
+      })),
       {
         protocol: 'https',
         hostname: 'avatars.githubusercontent.com',

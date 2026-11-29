@@ -3,7 +3,8 @@ import Image from 'next/image';
 import { StructuredData, structuredDataGenerators } from '@/components/seo/structured-data';
 import { cookies } from 'next/headers';
 import readingTime from 'reading-time';
-import { getAllMDXSlugs, getAllMDXPosts, getMDXPostBySlug, localizeMDXContent } from '@/lib/mdx';
+import { getAllMDXSlugs, getAllMDXPosts, localizeMDXContent } from '@/lib/mdx';
+import { getBlogPostBySlug, isPublishedPost } from '@/lib/published-blog';
 import { MDXRenderer } from '@/components/blog/mdx-renderer';
 import { BlogPostBackLink, BlogPostFooter } from '@/components/blog/blog-post-nav';
 import { RelatedPosts } from '@/components/blog/related-posts';
@@ -17,10 +18,7 @@ interface BlogPostPageProps {
   }>;
 }
 
-// Body varies by NEXT_LOCALE cookie (bilingual posts), render per-request, never
-// serve a cached wrong-language body. generateStaticParams still pre-lists slugs.
-export const dynamic = 'force-dynamic';
-
+// Cookies keep bilingual articles request-rendered. The public index has its own cache.
 export async function generateStaticParams() {
   const slugs = getAllMDXSlugs();
   return slugs.map(slug => ({ slug }));
@@ -28,7 +26,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getMDXPostBySlug(slug);
+  const post = await getBlogPostBySlug(slug);
 
   if (!post) {
     return { title: 'Post Not Found' };
@@ -37,9 +35,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://fullstack-eladjak.co.il';
 
   // Wave-13: Resolve locale from cookies (next-intl). Default 'he' for Israeli site.
-  const { cookies } = await import('next/headers');
   const cookieStore = await cookies();
-  const locale = (cookieStore.get('NEXT_LOCALE')?.value as 'he' | 'en') || 'he';
+  const plaintext = isPublishedPost(post);
+  const locale = plaintext ? 'he' :
+    ((cookieStore.get('NEXT_LOCALE')?.value as 'he' | 'en') || 'he');
 
   const title = locale === 'he' && post.frontmatter.titleHe ? post.frontmatter.titleHe : post.frontmatter.title;
   const description = locale === 'he' && post.frontmatter.descriptionHe ? post.frontmatter.descriptionHe : post.frontmatter.description;
@@ -60,7 +59,9 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       tags: post.frontmatter.tags,
       locale: locale === 'he' ? 'he_IL' : 'en_US',
       images: post.frontmatter.featured_image
-        ? [{ url: post.frontmatter.featured_image, width: 1200, height: 630, alt: title }]
+        ? [plaintext
+            ? { url: post.frontmatter.featured_image, alt: post.imageAlt }
+            : { url: post.frontmatter.featured_image, width: 1200, height: 630, alt: title }]
         : undefined,
     },
     twitter: {
@@ -75,7 +76,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://fullstack-eladjak.co.il';
-  const post = getMDXPostBySlug(slug);
+  const post = await getBlogPostBySlug(slug);
 
   if (!post) {
     notFound();
@@ -84,12 +85,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   // Locale-aware body: bilingual posts carry both languages; show only the active one.
   const cookieStore = await cookies();
   const locale = (cookieStore.get('NEXT_LOCALE')?.value as 'he' | 'en') || 'he';
-  const localizedContent = localizeMDXContent(post.content, locale);
+  const plaintext = isPublishedPost(post);
+  const localizedContent = plaintext ? post.content : localizeMDXContent(post.content, locale);
   // Reading time on the active-locale half (post.readingTime counts the full bilingual body).
   const localizedReadingTime = Math.ceil(readingTime(localizedContent).minutes);
 
   // Get related posts based on shared tags
-  const allPosts = getAllMDXPosts();
+  const allPosts = plaintext ? [] : getAllMDXPosts();
   const relatedPosts = allPosts
     .filter((p) => p.slug !== slug)
     .map((p) => ({
@@ -105,20 +107,29 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     .slice(0, 3)
     .map(({ slug: s, frontmatter, readingTime: rt }) => ({ slug: s, frontmatter, readingTime: rt }));
 
+  const articleData = structuredDataGenerators.article(
+    post.frontmatter.title,
+    post.frontmatter.description,
+    post.frontmatter.date,
+    post.frontmatter.author || "Elad Ya'akobovitch",
+    post.frontmatter.featured_image || undefined,
+    post.frontmatter.date
+  );
+
   return (
     <>
       <ReadingProgressBar />
       <StructuredData
-        data={structuredDataGenerators.article(
-          post.frontmatter.title,
-          post.frontmatter.description,
-          post.frontmatter.date,
-          post.frontmatter.author || "Elad Ya'akobovitch",
-          post.frontmatter.featured_image || undefined,
-          post.frontmatter.date
-        )}
+        data={plaintext
+          ? { ...articleData, inLanguage: 'he', mainEntityOfPage: `${siteUrl}/blog/${slug}` }
+          : articleData}
       />
-      <article className="container mx-auto px-4 py-12 max-w-4xl">
+      <article
+        lang={plaintext ? 'he' : undefined}
+        data-hub-published={plaintext ? 'true' : undefined}
+        dir={plaintext ? 'rtl' : undefined}
+        className="container mx-auto px-4 py-12 max-w-4xl"
+      >
         {/* Back Link (i18n) */}
         <BlogPostBackLink />
 
@@ -130,7 +141,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         />
 
         {/* Featured Image */}
-        {post.frontmatter.featured_image && (
+        {plaintext && post.frontmatter.featured_image ? (
+          <Image
+            src={post.frontmatter.featured_image}
+            alt={post.imageAlt}
+            width={1080}
+            height={1350}
+            className="mx-auto mb-8 h-auto w-full max-w-2xl rounded-lg"
+            priority
+            sizes="(max-width: 704px) calc(100vw - 2rem), 672px"
+          />
+        ) : post.frontmatter.featured_image && (
           <div className="mb-8 overflow-hidden rounded-lg relative w-full aspect-video">
             <Image
               src={post.frontmatter.featured_image}
@@ -143,9 +164,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         )}
 
-        {/* MDX Content */}
+        {/* Public posts contain plain text from the approval flow. */}
         <div className="prose prose-lg dark:prose-invert max-w-none mb-12">
-          <MDXRenderer content={localizedContent} />
+          {plaintext
+            ? localizedContent.split(/\r?\n[ \t]*\r?\n/).map((paragraph, index) => (
+                <p key={index} className="whitespace-pre-line break-words">{paragraph}</p>
+              ))
+            : <MDXRenderer content={localizedContent} />}
         </div>
 
         {/* Related Posts */}

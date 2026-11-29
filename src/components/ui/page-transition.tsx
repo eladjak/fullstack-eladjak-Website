@@ -3,7 +3,7 @@
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { type ReactNode } from 'react';
-import { isLegalDocumentPath } from '@/lib/legal-document-path';
+import { isDirectContentPath } from '@/lib/direct-content-path';
 
 interface PageTransitionProps {
   children: ReactNode;
@@ -19,8 +19,8 @@ export function PageTransition({ children }: PageTransitionProps) {
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
 
-  // The legal documents must also be visible before hydration.
-  if (prefersReducedMotion || isLegalDocumentPath(pathname)) {
+  // Blog and legal content must be visible before hydration.
+  if (prefersReducedMotion || isDirectContentPath(pathname)) {
     return <div key={pathname}>{children}</div>;
   }
 

@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { getAllMDXPosts } from '@/lib/mdx';
+import { getAllBlogPosts } from '@/lib/published-blog';
 import { allGuides } from '@/data/agent-guides';
 import { allGuidesEn } from '@/data/agent-guides/en';
 
@@ -117,9 +117,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: (g.category ?? 'agent') === 'agent' ? 0.8 : 0.7,
     }));
 
-  // MDX blog posts (local files)
-  const mdxPosts = getAllMDXPosts();
-  const mdxRoutes: MetadataRoute.Sitemap = mdxPosts.map((post) => ({
+  const blogPosts = await getAllBlogPosts();
+  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
     lastModified: new Date(post.frontmatter.date),
     changeFrequency: 'monthly' as const,
@@ -128,5 +127,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [...staticRoutes, ...guideIndexRoute, ...guideRoutes,
     ...guideIndexRouteEn,
-    ...guideRoutesEn, ...mdxRoutes];
+    ...guideRoutesEn, ...blogRoutes];
 }
