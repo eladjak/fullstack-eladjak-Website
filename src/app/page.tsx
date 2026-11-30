@@ -3,6 +3,8 @@ import HomePageClient from '@/components/sections/home-page-client';
 import { getAllMDXPosts } from '@/lib/mdx';
 import type { MDXPostSerialized } from '@/components/sections/latest-posts-section';
 import { AGENT_COUNT } from '@/data/site-facts';
+import { StructuredData } from '@/components/seo/structured-data';
+import { sipuraiOrganization } from '@/lib/sipurai';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://fullstack-eladjak.co.il';
 const OG_IMAGE = 'https://avatars.githubusercontent.com/u/108827199?v=4';
@@ -62,5 +64,10 @@ export default function HomePage() {
       readingTime,
     }));
 
-  return <HomePageClient latestPosts={latestPosts} />;
+  return (
+    <>
+      <StructuredData data={sipuraiOrganization} />
+      <HomePageClient latestPosts={latestPosts} />
+    </>
+  );
 }

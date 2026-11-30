@@ -19,13 +19,15 @@ export function PageTransition({ children }: PageTransitionProps) {
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
 
-  // Blog and legal content must be visible before hydration.
+  // Direct-content routes and reduced-motion users skip route transitions.
   if (prefersReducedMotion || isDirectContentPath(pathname)) {
     return <div key={pathname}>{children}</div>;
   }
 
   return (
-    <AnimatePresence mode="wait">
+    // Keep the first server-rendered page visible, including when hydration
+    // switches to the unanimated branch for a reduced-motion browser.
+    <AnimatePresence initial={false} mode="wait">
       <motion.div
         key={pathname}
         initial={{ opacity: 0, y: 8 }}
