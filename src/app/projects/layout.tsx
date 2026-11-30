@@ -1,4 +1,6 @@
 import { type Metadata } from 'next';
+import { StructuredData } from '@/components/seo/structured-data';
+import { sipuraiOrganization } from '@/lib/sipurai';
 
 export const metadata: Metadata = {
   title: 'פרויקטים',
@@ -41,5 +43,10 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <StructuredData data={sipuraiOrganization} />
+      {children}
+    </>
+  );
 }
