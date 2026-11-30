@@ -6,6 +6,7 @@ import { Github, ExternalLink, Eye, Search, X, ChevronDown } from 'lucide-react'
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
+import { ProjectLinkedInLink } from '@/components/ui/project-linkedin-link';
 import { ScrollAnimate } from '@/components/ui/scroll-animate';
 import { allProjects as bankProjects, type BankProject } from '@/data/projects';
 
@@ -366,7 +367,7 @@ export default function ProjectsPage() {
                       </div>
 
                       {/* Links */}
-                      <div className="flex items-center gap-4 pt-2 border-t border-border/50">
+                      <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-border/50">
                         {project.github_url && (
                           <a
                             href={project.github_url}
@@ -401,6 +402,7 @@ export default function ProjectsPage() {
                             </button>
                           </>
                         )}
+                        <ProjectLinkedInLink projectId={project.id} />
                       </div>
                     </div>
                   </div>

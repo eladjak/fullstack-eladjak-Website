@@ -1,5 +1,9 @@
 # Full-Stack Portfolio Website - Progress
 
+## 2026-11-30 — Sipurai’s LinkedIn company page
+
+- The Sipurai project card links to its company page on the homepage and in the project directory.
+- The root layout exposes the same URL on the Sipurai Organization in JSON-LD.
 
 ## 2026-07-24 — Wave-10 GEO sweep: 92→100/100 (prod). Fixed the one regression — empty alt on the cinematic scene1 poster (`cinematic-journey-mount.tsx`). Deployed from tree as-is via VPS+vercel (`eladjak-website-ef115a12l`, aliased). Live-verified: 0 images missing alt, geo-scan 100.
 ## 2026-07-24 — July projects refresh shipped to PROD (branch `feat/july-projects-refresh` → main `18ca12b`, deploy `eladjak-website-jku4ewg3n` Ready + aliased)

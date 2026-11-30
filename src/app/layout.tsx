@@ -2,6 +2,7 @@ import { GeistSans } from "geist/font/sans";
 import { Assistant, Heebo } from "next/font/google";
 import { type Metadata, type Viewport } from "next";
 import { headers } from "next/headers";
+import { SIPURAI_LINKEDIN_URL } from "@/lib/sipurai";
 import { StructuredData, structuredDataGenerators } from "@/components/seo/structured-data";
 import { WebVitalsReporter } from "@/components/analytics/web-vitals-reporter";
 import { ClientLayout } from "@/components/providers/client-layout";
@@ -127,6 +128,13 @@ export default async function RootLayout({
     <html lang="he" dir="rtl" className={`${GeistSans.variable} ${heebo.variable} ${assistant.variable}`}>
       <head>
         <StructuredData data={structuredDataGenerators.website()} />
+        <StructuredData data={{
+          "@type": "Organization",
+          name: "Sipurai",
+          alternateName: "סיפוראי",
+          url: "https://www.sipurai.ai",
+          sameAs: [SIPURAI_LINKEDIN_URL],
+        }} />
         <StructuredData data={structuredDataGenerators.person("אלעד יעקובוביץ'", SITE_URL, "מפתח Full-Stack ומומחה AI")} />
         <StructuredData data={structuredDataGenerators.localBusiness()} />
         <StructuredData data={structuredDataGenerators.faqPage()} />

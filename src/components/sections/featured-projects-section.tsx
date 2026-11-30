@@ -5,6 +5,7 @@ import { ArrowRight, Github, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { ProjectLinkedInLink } from '@/components/ui/project-linkedin-link';
 import { ScrollAnimate } from '@/components/ui/scroll-animate';
 import TiltedCard from '@/components/ui/tilted-card';
 import { featuredProjects as bankFeatured, type BankProject } from '@/data/projects';
@@ -95,7 +96,7 @@ export default function FeaturedProjectsSection() {
                         <span key={tech} className="brand-chip inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium">{tech}</span>
                       ))}
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                       {project.github_url && (
                         <a href={project.github_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
                           <Github className="h-4 w-4" /> {t('code')}
@@ -106,6 +107,7 @@ export default function FeaturedProjectsSection() {
                           <ExternalLink className="h-4 w-4" /> {t('liveDemo')}
                         </a>
                       )}
+                      <ProjectLinkedInLink projectId={project.id} />
                     </div>
                   </div>
                 </div>
@@ -167,7 +169,7 @@ export default function FeaturedProjectsSection() {
                   </div>
 
                   {/* Links */}
-                  <div className="flex items-center gap-4 pt-2 border-t border-border/50">
+                  <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-border/50">
                     {project.github_url && (
                       <a
                         href={project.github_url}
@@ -192,6 +194,7 @@ export default function FeaturedProjectsSection() {
                         <span>{t('liveDemo')}</span>
                       </a>
                     )}
+                    <ProjectLinkedInLink projectId={project.id} />
                   </div>
                 </div>
               </div>
