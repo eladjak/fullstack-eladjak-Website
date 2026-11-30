@@ -3,12 +3,15 @@ import { describe, expect, it, vi } from 'vitest';
 
 // Mock framer-motion to render a plain div so we can test props
 vi.mock('framer-motion', () => ({
+  useReducedMotion: vi.fn(() => false),
   motion: {
     div: ({
       children,
       className,
       initial,
+      whileInView,
       transition,
+      viewport,
       ...rest
     }: React.HTMLAttributes<HTMLDivElement> & {
       initial?: Record<string, unknown>;
@@ -20,6 +23,8 @@ vi.mock('framer-motion', () => ({
         data-testid="motion-div"
         className={className}
         data-initial={JSON.stringify(initial)}
+        data-while-in-view={JSON.stringify(whileInView)}
+        data-viewport={JSON.stringify(viewport)}
         data-transition={JSON.stringify(transition)}
         {...rest}
       >
@@ -30,6 +35,7 @@ vi.mock('framer-motion', () => ({
 }));
 
 import { ScrollAnimate } from '../scroll-animate';
+import { useReducedMotion } from 'framer-motion';
 
 describe('ScrollAnimate', () => {
   it('renders children correctly', () => {
@@ -81,7 +87,7 @@ describe('ScrollAnimate', () => {
     expect(transition.delay).toBe(0.5);
   });
 
-  it('sets initial opacity to 0.85 and y to 8', () => {
+  it('fades and slides content into place as it enters the viewport', () => {
     render(
       <ScrollAnimate>
         <span>Animate me</span>
@@ -92,7 +98,21 @@ describe('ScrollAnimate', () => {
     const initial = JSON.parse(
       wrapper.getAttribute('data-initial') ?? '{}',
     );
-    expect(initial.opacity).toBe(0.85);
-    expect(initial.y).toBe(8);
+    expect(initial).toEqual({ opacity: 0, y: 24 });
+    expect(JSON.parse(wrapper.getAttribute('data-while-in-view') ?? '{}')).toEqual({
+      opacity: 1,
+      y: 0,
+    });
+    expect(JSON.parse(wrapper.getAttribute('data-viewport') ?? '{}')).toMatchObject({
+      once: true,
+    });
+  });
+
+  it('shows content immediately when reduced motion is preferred', () => {
+    vi.mocked(useReducedMotion).mockReturnValueOnce(true);
+    render(<ScrollAnimate>Visible content</ScrollAnimate>);
+
+    expect(screen.getByText('Visible content')).toBeVisible();
+    expect(screen.queryByTestId('motion-div')).not.toBeInTheDocument();
   });
 });
