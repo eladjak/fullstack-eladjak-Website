@@ -321,7 +321,7 @@ export function AgentGuide({ guide, locale = "he" }: AgentGuideProps) {
               </Link>
             </div>
             {/* section TOC */}
-            <div className="flex flex-wrap gap-1.5 flex-1 min-w-0">
+            <div className="flex flex-1 min-w-0 flex-nowrap gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible">
               {guide.toc.map((item) => (
                 <a
                   key={item.id}
@@ -330,7 +330,7 @@ export function AgentGuide({ guide, locale = "he" }: AgentGuideProps) {
                     e.preventDefault();
                     scrollToSection(item.id);
                   }}
-                  className="text-xs font-medium text-muted-foreground transition-colors px-2.5 py-1 rounded-full hover:text-primary hover:bg-primary/10 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
+                  className="text-xs font-medium text-muted-foreground transition-colors px-2.5 py-1 rounded-full hover:text-primary hover:bg-primary/10 shrink-0 whitespace-nowrap sm:shrink sm:whitespace-normal sm:break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
                 >
                   {item.label}
                 </a>
@@ -350,7 +350,7 @@ export function AgentGuide({ guide, locale = "he" }: AgentGuideProps) {
                 role="menu"
               >
                 {(["agent", "pattern", "infra"] as const).map((cat) => {
-                  const items = allGuides.filter(
+                  const items = guidesList.filter(
                     (g) => (g.category ?? "agent") === cat
                   );
                   if (!items.length) return null;
@@ -693,13 +693,19 @@ export function AgentGuide({ guide, locale = "he" }: AgentGuideProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.04 }}
               >
-                <button
-                  onClick={() =>
-                    setExpandedSection(isExpanded ? null : section.id)
-                  }
-                  className="w-full rounded-2xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2"
-                  aria-expanded={isExpanded}
+                <details
+                  open={isExpanded}
+                  onToggle={(event) => {
+                    const open = event.currentTarget.open;
+                    setExpandedSection((current) =>
+                      open ? section.id : current === section.id ? null : current
+                    );
+                  }}
+                >
+                <summary
+                  id={`heading-${section.id}`}
                   aria-controls={`panel-${section.id}`}
+                  className="block w-full cursor-pointer list-none rounded-2xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden"
                 >
                   <div
                     className={`group wow-card bg-card rounded-2xl border border-border p-5 sm:p-6 ${
@@ -739,18 +745,11 @@ export function AgentGuide({ guide, locale = "he" }: AgentGuideProps) {
                       </motion.div>
                     </div>
                   </div>
-                </button>
-
-                <AnimatePresence>
-                  {isExpanded && (
-                    <motion.div
+                </summary>
+                    <div
                       id={`panel-${section.id}`}
                       role="region"
-                      aria-labelledby={section.id}
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.2 }}
+                      aria-labelledby={`heading-${section.id}`}
                       className="overflow-hidden"
                     >
                       <div className="bg-muted/30 rounded-b-2xl border border-t-0 border-border p-5 sm:p-6 -mt-2">
@@ -869,9 +868,8 @@ export function AgentGuide({ guide, locale = "he" }: AgentGuideProps) {
                           </div>
                         )}
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    </div>
+                </details>
               </motion.div>
             );
           })}

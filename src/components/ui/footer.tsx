@@ -4,6 +4,7 @@ import { Github, Linkedin, Mail, Globe, Heart, Code2, ArrowUp, Download } from '
 import Link from 'next/link';
 import { SocialLink } from './social-link';
 import { useTranslations } from 'next-intl';
+import { useLocale } from '@/components/providers/locale-provider';
 import { ScrollAnimate } from '@/components/ui/scroll-animate';
 import { NewsletterSignup } from '@/components/widgets/NewsletterSignup';
 import dynamic from 'next/dynamic';
@@ -16,6 +17,7 @@ const AgentNetworkStatus = dynamic(
 export default function Footer() {
   const tFooter = useTranslations('footer');
   const tNav = useTranslations('nav');
+  const { locale } = useLocale();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -31,7 +33,7 @@ export default function Footer() {
     { href: '/about', label: tNav('about') },
     { href: '/contact', label: tNav('contact') },
     { href: '/thanks', label: tNav('thanks') },
-    { href: '/guide', label: tNav('guides') },
+    { href: locale === 'en' ? '/en/guide' : '/guide', label: tNav('guides') },
   ];
 
   const cvHref = '/cv-elad-yaakobovitch.html';

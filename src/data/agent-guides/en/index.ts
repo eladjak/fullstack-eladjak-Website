@@ -32,8 +32,15 @@ import { ranchGuideEn } from "./ranch";
 import { solisGuideEn } from "./solis";
 import { understandAnythingGuideEn } from "./understand-anything";
 
+import { codexGuideEn } from "./codex";
+import { grokBotGuideEn } from "./grok-bot";
+import { antigravityGuideEn } from "./antigravity";
+
 export const allGuidesEn: AgentGuideData[] = [
   claudeCodeGuideEn,
+  codexGuideEn,
+  grokBotGuideEn,
+  antigravityGuideEn,
   orchestrationGuideEn,
   autonomyGuideEn,
   ceoLoopGuideEn,

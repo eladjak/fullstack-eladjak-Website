@@ -42,7 +42,7 @@ export function BlogPostLocalizedHeader({ frontmatter, shareUrl, readingTime }: 
       <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
         <div className="flex items-center gap-2">
           <User className="h-4 w-4" />
-          <span>{frontmatter.author || "Elad Ya'akobovitch"}</span>
+          <span>{frontmatter.author || "Elad Yaakobovitch"}</span>
         </div>
 
         <div className="flex items-center gap-2">

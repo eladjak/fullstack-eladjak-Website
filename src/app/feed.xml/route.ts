@@ -1,6 +1,8 @@
 import { getAllBlogPosts } from '@/lib/published-blog';
 
 function escapeXml(text: string): string {
+  // XML 1.0 disallows these control characters; keep tabs, line feeds, and carriage returns.
+  // eslint-disable-next-line no-control-regex
   return text.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
@@ -22,7 +24,7 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Elad Ya'akobovitch - Full-Stack Developer Blog</title>
+    <title>Elad Yaakobovitch - Full-Stack Developer Blog</title>
     <link>${siteUrl}/blog</link>
     <description>Technical blog about Full-Stack development, AI integration, and Claude Code</description>
     <language>en</language>

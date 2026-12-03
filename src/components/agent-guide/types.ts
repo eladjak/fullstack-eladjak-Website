@@ -57,6 +57,7 @@ export interface AgentGuideData {
   heroDescription: string;
   badgeText: string; // e.g. "2026 · סוכן WhatsApp עברי · מדריך מעשי"
   canonical: string;
+  publishedOn?: string; // ISO date of first publication, when known.
   heroBgImage?: string; // optional, defaults to none
   /**
    * Optional slug for simpleicons.org CDN (e.g. "docker", "n8n", "ollama")

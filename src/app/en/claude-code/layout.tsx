@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     absolute: "Claude Code, The Complete Guide | Elad Yaakobovitch",
   },
   description:
-    "Claude Code is Anthropic's CLI + IDE extensions, the most advanced AI coding tool of 2026. A practical English guide with 200+ ready-to-install skills, 32 specialized sub-agents, and 17 MCP servers. Everything free and open source.",
+    "A practical guide to Claude Code by Anthropic: installation, first steps, CLAUDE.md, MCP, skills, subagents, and permissions.",
   alternates: {
     canonical: CANONICAL_EN,
     languages: {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Claude Code, The Complete Guide",
     description:
-      "A complete practical guide to Claude Code with 200+ skills, 32 agents, and 17 MCP servers, all open source.",
+      "Learn to install Claude Code, connect tools, use skills and subagents, and review permissions.",
     url: CANONICAL_EN,
     type: "article",
     locale: "en_US",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     title: "Claude Code, The Complete Guide",
     description:
-      "300+ skills, 32 agents, 17 MCP servers, the ultimate Claude Code setup, open source.",
+      "A practical guide to Claude Code, from installation to skills, MCP, and safe workflows.",
     card: "summary_large_image",
     images: [`${SITE_URL}/images/guides/guide-claude-code-hero.jpg`],
     creator: "@eladjak",

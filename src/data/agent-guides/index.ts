@@ -32,8 +32,15 @@ import { ranchGuide } from "./ranch";
 import { solisGuide } from "./solis";
 import { understandAnythingGuide } from "./understand-anything";
 
+import { codexGuide } from "./codex";
+import { grokBotGuide } from "./grok-bot";
+import { antigravityGuide } from "./antigravity";
+
 export const allGuides: AgentGuideData[] = [
   claudeCodeGuide,
+  codexGuide,
+  grokBotGuide,
+  antigravityGuide,
   orchestrationGuide,
   autonomyGuide,
   ceoLoopGuide,
@@ -73,6 +80,9 @@ export const guideBySlug = new Map<string, AgentGuideData>(
 
 export {
   claudeCodeGuide,
+  codexGuide,
+  grokBotGuide,
+  antigravityGuide,
   orchestrationGuide,
   autonomyGuide,
   ceoLoopGuide,
