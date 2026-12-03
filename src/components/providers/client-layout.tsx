@@ -1,6 +1,7 @@
 'use client';
 
 import { type ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from 'next-themes';
 import { Toaster } from 'react-hot-toast';
@@ -30,6 +31,9 @@ interface ClientLayoutProps {
  * - Page transitions between routes
  */
 export function ClientLayout({ children, nonce }: ClientLayoutProps) {
+  const pathname = usePathname();
+  const isEnglish = pathname === '/en' || pathname?.startsWith('/en/');
+
   return (
     <LocaleProvider>
       {/* framer writes inline transforms and springs that the stylesheet cannot
@@ -44,7 +48,7 @@ export function ClientLayout({ children, nonce }: ClientLayoutProps) {
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:shadow-lg focus:outline-none"
           >
-            דלג לתוכן הראשי
+            {isEnglish ? 'Skip to main content' : 'דלג לתוכן הראשי'}
           </a>
           <Navigation />
           <div className="pt-16" id="main-content" tabIndex={-1}>

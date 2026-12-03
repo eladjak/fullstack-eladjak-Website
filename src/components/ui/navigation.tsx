@@ -108,7 +108,7 @@ export default function Navigation() {
     { href: '/', label: t('home') },
     { href: '/services', label: t('services') },
     { href: '/projects', label: t('projects') },
-    { href: '/guide', label: t('guides') },
+    { href: locale === 'en' ? '/en/guide' : '/guide', label: t('guides') },
     { href: '/skills-universe', label: t('skillsUniverse') },
     { href: '/blog', label: t('blog') },
     { href: '/about', label: t('about') },

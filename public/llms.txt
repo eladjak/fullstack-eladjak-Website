@@ -1,6 +1,6 @@
 # Elad Yaakobovitch — Full-Stack Developer + AI Network Operator
 
-> Hebrew/English bilingual site of Elad Yaakobovitch — a full-stack dev who builds and operates a 12-agent AI microservice network on a self-hosted Contabo server.
+> Hebrew/English bilingual site of Elad Yaakobovitch — a full-stack dev who builds and operates a network of AI services.
 
 ## Core pages
 - [About](https://fullstack-eladjak.co.il/about): Background, philosophy, AI workflow
@@ -8,8 +8,11 @@
 - [Projects](https://fullstack-eladjak.co.il/projects): Showcase of full-stack and AI projects
 - [Contact](https://fullstack-eladjak.co.il/contact): WhatsApp, email, contact form
 
-## Agent guides (Hebrew, original work — 32 guides)
-- [Claude Code](https://fullstack-eladjak.co.il/guide/claude-code): Anthropic's terminal coding agent
+## Agent guides (original guides in Hebrew and English)
+- [Claude Code](https://fullstack-eladjak.co.il/claude-code/): Anthropic's terminal coding agent
+- [Codex](https://fullstack-eladjak.co.il/guide/codex/): Trace, edit and test a change in a repository
+- [Grok Bot](https://fullstack-eladjak.co.il/guide/grok-bot/): Delegate a task and verify delivery
+- [Google Antigravity](https://fullstack-eladjak.co.il/guide/antigravity/): Work with agents and review their artifacts
 - [Orchestration](https://fullstack-eladjak.co.il/guide/orchestration): Coordinating a multi-agent network
 - [Autonomy](https://fullstack-eladjak.co.il/guide/autonomy): The autonomy layer — agents that act without prompting
 - [CEO Loop](https://fullstack-eladjak.co.il/guide/ceo-loop): Running an agent fleet with a single daily briefing
@@ -44,7 +47,7 @@
 
 ## Optional
 - [Blog](https://fullstack-eladjak.co.il/blog): Articles on AI, full-stack dev, agent architectures
-- [English version](https://fullstack-eladjak.co.il/en/claude-code): Selected guides in English
+- [English version](https://fullstack-eladjak.co.il/en/guide/): Browse all English guides
 
 ## Machine-readable capabilities (for AI agents)
 - [MCP-style skills + guides + posts JSON](https://fullstack-eladjak.co.il/api/mcp/skills): Single JSON endpoint listing skills, guides, blog posts, services, and the agent network. CORS-open. Cache 5 min.

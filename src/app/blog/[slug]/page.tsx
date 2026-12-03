@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       description,
       type: 'article',
       publishedTime: post.frontmatter.date,
-      authors: [post.frontmatter.author || "Elad Ya'akobovitch"],
+      authors: [post.frontmatter.author || "Elad Yaakobovitch"],
       tags: post.frontmatter.tags,
       locale: locale === 'he' ? 'he_IL' : 'en_US',
       images: post.frontmatter.featured_image
@@ -111,7 +111,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     post.frontmatter.title,
     post.frontmatter.description,
     post.frontmatter.date,
-    post.frontmatter.author || "Elad Ya'akobovitch",
+    post.frontmatter.author || "Elad Yaakobovitch",
     post.frontmatter.featured_image || undefined,
     post.frontmatter.date
   );

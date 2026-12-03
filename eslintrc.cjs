@@ -9,7 +9,8 @@ const config = {
   "plugins": [
     "@typescript-eslint",
     "react",
-    "react-hooks"
+    "react-hooks",
+    "@next/next"
   ],
   "globals": {
     "React": "readonly"

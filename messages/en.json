@@ -251,7 +251,7 @@
     "navigation": "Navigation",
     "toolsAndFeatures": "Tools & Features",
     "builtWith": "Built With",
-    "copyright": "Elad Ya'akobovitch. Built with",
+    "copyright": "Elad Yaakobovitch. Built with",
     "andCoffee": "and lots of coffee.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
@@ -259,7 +259,7 @@
   },
   "about": {
     "title": "About Me",
-    "name": "Elad Ya'akobovitch",
+    "name": "Elad Yaakobovitch",
     "subtitle": "Full-Stack Developer & AI Engineer — React, Next.js, Node.js, TypeScript. 26+ deployed projects. AI systems builder and advanced Claude Code power user.",
     "highlights": {
       "technicalSkills": {
@@ -851,31 +851,31 @@
   },
   "seo": {
     "home": {
-      "title": "Elad Ya'akobovitch | Full-Stack Developer & AI Specialist",
+      "title": "Elad Yaakobovitch | Full-Stack Developer & AI Specialist",
       "description": "Full-Stack Developer specializing in Next.js, React, and TypeScript. Building modern web apps with AI integration. Migdal HaEmek, Israel."
     },
     "about": {
-      "title": "About Elad Ya'akobovitch | Full-Stack Developer",
+      "title": "About Elad Yaakobovitch | Full-Stack Developer",
       "description": "My journey from arts and business to full-stack development. Combining technical expertise with creative vision and business insight."
     },
     "projects": {
-      "title": "Projects | Elad Ya'akobovitch - Full-Stack Developer",
+      "title": "Projects | Elad Yaakobovitch - Full-Stack Developer",
       "description": "A collection of projects showcasing full-stack development, AI integration, and creative problem solving with Next.js, React, TypeScript."
     },
     "blog": {
-      "title": "Blog | Elad Ya'akobovitch - Software Development & AI",
+      "title": "Blog | Elad Yaakobovitch - Software Development & AI",
       "description": "Articles about software development, technology, AI, and my journey as a full-stack developer."
     },
     "contact": {
-      "title": "Contact | Elad Ya'akobovitch - Full-Stack Developer",
+      "title": "Contact | Elad Yaakobovitch - Full-Stack Developer",
       "description": "Get in touch for collaborations, new projects, or tech consulting. Quick response within a few hours."
     },
     "services": {
-      "title": "Services | Elad Ya'akobovitch - Development & AI Solutions",
+      "title": "Services | Elad Yaakobovitch - Development & AI Solutions",
       "description": "Full-Stack development, AI automation, web application development, tech workshops, and WhatsApp automation services."
     },
     "thanks": {
-      "title": "People Who Inspire Me | Elad Ya'akobovitch",
+      "title": "People Who Inspire Me | Elad Yaakobovitch",
       "description": "Mentors, educators, and thought leaders in tech and AI who have shaped my professional journey."
     }
   },

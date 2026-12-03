@@ -46,11 +46,6 @@ export function SeoJsonLd({ guide, locale = "he" }: SeoJsonLdProps) {
       : `${SITE_URL}${guide.heroBgImage}`
     : PUBLISHER_LOGO;
 
-  // Dates, we don't track per-guide publish dates yet, so use sitemap-style
-  // "recent" date. Year is 2026 per site-wide content. Using a stable Q1 2026
-  // date means the TechArticle has a real datePublished without misleading
-  // "updated today" every build.
-  const datePublished = "2026-01-15";
   // dateModified is computed at build time from `git log` per guide file
   // (see scripts/compute-guide-dates.mjs). Falls back to today if not present.
   const dateModified =
@@ -66,7 +61,7 @@ export function SeoJsonLd({ guide, locale = "he" }: SeoJsonLdProps) {
     headline,
     description: guide.tagline,
     image: [imageUrl],
-    datePublished,
+    datePublished: guide.publishedOn,
     dateModified,
     inLanguage: isEn ? "en-US" : "he-IL",
     url: pageUrl,

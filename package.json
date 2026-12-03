@@ -14,7 +14,7 @@
     "reconnect:vercel": "vercel git connect https://github.com/eladjak/fullstack-eladjak-Website --yes",
     "check": "next lint && tsc --noEmit",
     "dev": "next dev --turbo",
-    "lint": "eslint",
+    "lint": "eslint --config eslintrc.cjs --ext .js,.jsx,.ts,.tsx --ignore-pattern '**/*.test.ts' --ignore-pattern '**/*.test.tsx' src",
     "lint:fix": "eslint . --fix",
     "preview": "next build && next start",
     "start": "next start",

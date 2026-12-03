@@ -10,6 +10,7 @@ import { track } from '@vercel/analytics/react';
 import FocusLock from 'react-focus-lock';
 import { useLocale } from '@/components/providers/locale-provider';
 import { allGuides } from '@/data/agent-guides';
+import { allGuidesEn } from '@/data/agent-guides/en';
 
 const RESULT_LIMIT = 12;
 const QUERY_TRUNCATE = 50;
@@ -108,13 +109,13 @@ export function CommandPalette() {
       { id: 'skills-universe', group: 'דפים', label: 'יקום הסקילים', icon: <Wrench className="h-4 w-4" />, action: () => navigate('/skills-universe'), keywords: ['skills', 'universe', 'יקום', 'מיומנויות'] },
     ];
 
-    const guideCommands: CommandItem[] = allGuides.map((g) => ({
+    const guideCommands: CommandItem[] = (locale === 'en' ? allGuidesEn : allGuides).map((g) => ({
       id: `guide-${g.slug}`,
-      group: 'מדריכים',
-      label: g.agentNameHe || g.agentName,
+      group: locale === 'en' ? 'Guides' : 'מדריכים',
+      label: locale === 'en' ? g.agentName : g.agentNameHe || g.agentName,
       description: g.tagline,
       icon: <Bot className="h-4 w-4" />,
-      action: () => navigate(`/guide/${g.slug}`),
+      action: () => navigate(g.slug === 'claude-code' ? (locale === 'en' ? '/en/claude-code' : '/claude-code') : `${locale === 'en' ? '/en' : ''}/guide/${g.slug}`),
       keywords: [g.slug, g.agentName, g.agentNameHe, 'guide', 'מדריך'].filter(Boolean) as string[],
     }));
 

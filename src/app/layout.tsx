@@ -1,3 +1,5 @@
+// Geist declares this public export through an ambient module. TypeScript verifies it.
+// eslint-disable-next-line import/named
 import { GeistSans } from "geist/font/sans";
 import { Assistant, Heebo } from "next/font/google";
 import { type Metadata, type Viewport } from "next";

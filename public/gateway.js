@@ -381,8 +381,8 @@
 
     function paint(muted) {
       b.setAttribute("aria-pressed", muted ? "true" : "false");
-      b.setAttribute("aria-label", muted ? "הפעלת המוזיקה" : "השתקת המוזיקה");
-      lbl.textContent = muted ? "מוזיקה כבויה" : "מוזיקה";
+      b.setAttribute("aria-label", t.english ? (muted ? "Turn music on" : "Mute music") : (muted ? "הפעלת המוזיקה" : "השתקת המוזיקה"));
+      lbl.textContent = t.english ? (muted ? "Music off" : "Music") : (muted ? "מוזיקה כבויה" : "מוזיקה");
     }
     var muted = !!startMuted;
     paint(muted);
@@ -641,6 +641,13 @@
     var t = THEMES[opts.theme] || THEMES.personal;
     var doc = global.document;
     if (!doc || !doc.body) return;
+    var isEnglish = opts.theme === "portfolio" && /^\/en(?:\/|$)/.test(global.location.pathname);
+    if (isEnglish) {
+      t = Object.assign({}, t, {
+        english: true, line: "Code running in production.",
+        cta: "Enter", enterTxt: "Connecting…", hint: "Press Enter"
+      });
+    }
     /* שער אחד בלבד בכל רגע. mount נקרא מ-useEffect, ו-React במצב פיתוח
        מרכיב פעמיים — בלי הבדיקה הזאת נערמות שתי שכבות עם שתי לולאות ציור,
        והשנייה גם לא הייתה נסגרת אף פעם (הכפתור של הראשונה סוגר רק אותה). */
@@ -677,15 +684,15 @@
     el.className = "gw";
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-modal", "true");
-    el.setAttribute("aria-label", "מסך כניסה — " + t.title);
+    el.setAttribute("aria-label", (isEnglish ? "Welcome — " : "מסך כניסה — ") + t.title);
     el.innerHTML =
       (reduce ? "" : '<canvas class="gw-canvas" aria-hidden="true"></canvas>' +
         '<span class="gw-orb gw-o1" aria-hidden="true"></span>' +
         '<span class="gw-orb gw-o2" aria-hidden="true"></span>') +
-      '<button class="gw-sound" type="button" aria-pressed="false">🔇 סאונד</button>' +
+      '<button class="gw-sound" type="button" aria-pressed="false">🔇 ' + (isEnglish ? 'Sound' : 'סאונד') + '</button>' +
       '<div class="gw-card">' + mark(t) +
       '<div class="gw-kicker gw-rise">' + t.kicker + '</div>' +
-      '<h1 class="gw-title gw-rise">' + t.title + '</h1>' +
+      (opts.theme === 'portfolio' ? '<h2 class="gw-title gw-rise">' + t.title + '</h2>' : '<h1 class="gw-title gw-rise">' + t.title + '</h1>') +
       '<p class="gw-line gw-rise">' + t.line + '</p>' +
       '<div class="gw-btnwrap gw-rise" style="position:relative;display:inline-block">' +
       '<span class="gw-ring" aria-hidden="true"></span>' +
@@ -708,7 +715,7 @@
     try { wantSound = localStorage.getItem("gw-sound") === "1"; } catch (e) {}
 
     function paintSound() {
-      sndBtn.textContent = wantSound ? "🔊 סאונד" : "🔇 סאונד";
+      sndBtn.textContent = (wantSound ? "🔊 " : "🔇 ") + (isEnglish ? "Sound" : "סאונד");
       sndBtn.setAttribute("aria-pressed", wantSound ? "true" : "false");
     }
     paintSound();

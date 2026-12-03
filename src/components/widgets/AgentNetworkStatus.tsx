@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { AGENT_COUNT } from '@/data/site-facts';
+import { useLocale } from '@/components/providers/locale-provider';
 
 type Status = 'green' | 'yellow' | 'red' | 'unknown';
 
@@ -117,6 +118,7 @@ function statusLabel(d: HealthData): string {
 }
 
 export function AgentNetworkStatus() {
+  const { locale } = useLocale();
   const [data, setData] = useState<HealthData | null>(null);
   const [showTip, setShowTip] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -184,7 +186,7 @@ export function AgentNetworkStatus() {
       onBlur={() => setShowTip(false)}
     >
       <Link
-        href="/guide"
+        href={locale === 'en' ? '/en/guide' : '/guide'}
         className="inline-flex items-center gap-2 rounded-full border border-border/40 bg-card/40 px-3 py-1.5 text-xs text-muted-foreground transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         aria-label={`סטטוס רשת הסוכנים: ${label}. לחצו למידע נוסף.`}
       >

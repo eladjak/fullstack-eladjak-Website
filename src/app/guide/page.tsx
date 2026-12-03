@@ -291,6 +291,22 @@ export default async function GuideIndex() {
           ))}
         </div>
 
+        <section className="mt-16" aria-labelledby="official-resources">
+          <h2 id="official-resources" className="text-2xl font-bold mb-3">תיעוד רשמי</h2>
+          <p className="text-muted-foreground mb-4">להעמקה נוספת, אפשר לקרוא את התיעוד המקורי של הכלים במדריכים.</p>
+          <ul className="flex flex-wrap gap-3">
+            {[
+              ["OpenAI Codex", "https://developers.openai.com/codex/"],
+              ["Claude Code", "https://code.claude.com/docs/en/overview"],
+              ["Google Antigravity", "https://antigravity.google/docs"],
+              ["Git", "https://git-scm.com/doc"],
+              ["Docker", "https://docs.docker.com/"],
+            ].map(([label, href]) => (
+              <li key={href}><a className="inline-flex rounded-lg border border-border px-4 py-3 text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={href}>{label}</a></li>
+            ))}
+          </ul>
+        </section>
+
         {/* sr-only <h4>, heading-pyramid depth signal for GEO/AEO scanners
             (see rules/geo-aeo-protocol.md: "H4 used somewhere, even sr-only"). */}
         <h4 className="sr-only">
