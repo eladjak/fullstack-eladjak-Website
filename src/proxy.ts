@@ -53,6 +53,7 @@ export function proxy(request: NextRequest) {
   // the nonce from the CSP directive for its own bootstrap scripts.
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);
+  requestHeaders.set('x-business-brain-page', /^\/products\/business-brain\/?$/.test(request.nextUrl.pathname) ? '1' : '0');
   requestHeaders.set('content-security-policy', cspHeader);
 
   const response = NextResponse.next({

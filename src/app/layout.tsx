@@ -1,3 +1,4 @@
+import { productSchemas } from "./products/business-brain/offer";
 // Geist declares this public export through an ambient module. TypeScript verifies it.
 // eslint-disable-next-line import/named
 import { GeistSans } from "geist/font/sans";
@@ -124,15 +125,20 @@ export default async function RootLayout({
   // Per-request CSP nonce from src/proxy.ts. Forwarded into <ClientLayout>
   // so next-themes can stamp it on the inline FOUC-prevention script it
   // injects in <head> (otherwise strict-dynamic CSP blocks it).
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const requestHeaders = await headers();
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
   return (
     <html lang="he" dir="rtl" className={`${GeistSans.variable} ${heebo.variable} ${assistant.variable}`}>
       <head>
         <StructuredData data={structuredDataGenerators.website()} />
         <StructuredData data={structuredDataGenerators.person("אלעד יעקובוביץ'", SITE_URL, "מפתח Full-Stack ומומחה AI")} />
         <StructuredData data={structuredDataGenerators.localBusiness()} />
+        {requestHeaders.get("x-business-brain-page") === "1" ? productSchemas.map(data => (
+          <StructuredData key={data["@type"]} data={data} />
+        )) : <>
         <StructuredData data={structuredDataGenerators.faqPage()} />
         <StructuredData data={structuredDataGenerators.webPage('2026-01-15', new Date().toISOString().split('T')[0])} />
+        </>}
         {/* Preconnect to GitHub avatars CDN (used on every page) - saves 330-440ms LCP */}
         <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />

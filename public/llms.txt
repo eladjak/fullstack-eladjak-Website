@@ -3,6 +3,7 @@
 > Hebrew/English bilingual site of Elad Yaakobovitch — a full-stack dev who builds and operates a network of AI services.
 
 ## Core pages
+- [Business Brain](https://fullstack-eladjak.co.il/products/business-brain/): Managed WhatsApp assistant, project memory, document filing and a Hebrew phone pilot.
 - [About](https://fullstack-eladjak.co.il/about): Background, philosophy, AI workflow
 - [Services](https://fullstack-eladjak.co.il/services): 5 core services with pricing
 - [Projects](https://fullstack-eladjak.co.il/projects): Showcase of full-stack and AI projects
