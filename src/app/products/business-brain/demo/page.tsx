@@ -11,6 +11,7 @@ import {
   HandHeart,
   Info,
   MessageCircle,
+  Phone,
   Receipt,
   RotateCcw,
   Sparkles,
@@ -36,6 +37,24 @@ interface Scenario {
 // ─── Scripted scenarios (נתונים לדוגמה בלבד) ─────────────────────────────────
 
 const SCENARIOS: Scenario[] = [
+  {
+    id: 'reminder-call',
+    label: 'שיחת תזכורת',
+    icon: Phone,
+    intro: 'הדמיה בלבד: תזכורת טלפונית ומעקב בוואטסאפ',
+    messages: [
+      { sender: 'user', text: 'תזכיר לי מחר בשעה 09:00 להתקשר לספק לקראת הכנס. תתקשר אליי, ואם לא אענה שלח לי תזכורת בוואטסאפ.' },
+      {
+        sender: 'bot',
+        text: 'אישרתי בהדמיה: מחר ב-09:00 תופיע שיחת תזכורת להתקשר לספק לקראת הכנס. אם לא תענה, תופיע הודעת תזכורת בוואטסאפ.',
+      },
+      { sender: 'user', text: 'מה קורה אם פספסתי את השיחה?' },
+      {
+        sender: 'bot',
+        text: 'בהדמיה: השיחה לא נענתה, ולכן נשלחה הודעת וואטסאפ לדוגמה: "תזכורת: להתקשר לספק לקראת הכנס." לא בוצעה שיחה ולא נשלחה הודעה אמיתית.',
+      },
+    ],
+  },
   {
     id: 'donors',
     label: 'מעקב תורמים',
@@ -316,14 +335,14 @@ export default function BusinessBrainDemoPage() {
           <ScrollAnimate className="text-center max-w-2xl mx-auto">
             <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 border border-primary/20 px-4 py-1.5 text-sm font-medium text-primary mb-5">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
-              המוח העסקי · גרסת ארגונים ותנועות
+              המוח העסקי · הדגמה עם נתוני דוגמה
             </span>
             <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl text-balance mb-4">
-              ככה נראה בוקר של מנהל ארגון
-              <span className="text-primary"> עם מוח אחד שרואה הכל</span>
+              מה תרצו
+              <span className="text-primary"> לנסות?</span>
             </h1>
             <p className="text-muted-foreground md:text-lg leading-relaxed">
-              בחרו תרחיש אמיתי מחיי תנועה, תורמים, כנסים, מתנדבים, כספים, וצפו איך שיחה אחת בוואטסאפ סוגרת את מה שהיה לוקח בוקר שלם של טלפונים.
+              בחרו שיחת תזכורת או משימה לצוות. זו הדמיה כתובה בלבד. לא נחייג ולא נשלח הודעות.
             </p>
           </ScrollAnimate>
 
@@ -333,7 +352,7 @@ export default function BusinessBrainDemoPage() {
               {[
                 { value: 214, suffix: '', label: 'תורמים במעקב (דוגמה)' },
                 { value: 87, suffix: '', label: 'מתנדבים פעילים (דוגמה)' },
-                { value: 9, suffix: '+', label: 'שעות תיאום שנחסכות בשבוע' },
+                { value: 9, suffix: '+', label: 'משימות פתוחות (דוגמה)' },
               ].map((s) => (
                 <div
                   key={s.label}
@@ -396,9 +415,9 @@ export default function BusinessBrainDemoPage() {
                       <Bot className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold">המוח הארגוני</div>
+                      <div className="text-sm font-semibold">המוח העסקי</div>
                       <div className="text-xs text-muted-foreground">
-                        {botTyping ? 'מקליד…' : playing ? 'בשיחה' : 'זמין 24/7 · הדגמה'}
+                        {botTyping ? 'מקליד…' : playing ? 'בשיחה' : 'הדגמה בלבד'}
                       </div>
                     </div>
                   </div>
@@ -474,7 +493,7 @@ export default function BusinessBrainDemoPage() {
                 <div className="border-t border-border/60 bg-muted/30 px-4 py-3 md:px-5">
                   <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-background px-4 py-2.5 text-sm text-muted-foreground/70 select-none">
                     <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    בגרסה האמיתית, פשוט כותבים כאן, בוואטסאפ של הארגון
+                    בגרסה האמיתית, פשוט כותבים כאן, בוואטסאפ שלכם
                   </div>
                 </div>
               </div>
@@ -483,14 +502,14 @@ export default function BusinessBrainDemoPage() {
             {/* CTA */}
             <ScrollAnimate delay={0.15} className="mt-10 text-center">
               <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto">
-                זה מרגיש מתאים לארגון שלכם? ההקמה נבנית סביב המבנה שלכם, צוותים, סניפים ומערכות קיימות.
+                רוצים לבדוק התאמה? ספרו לנו מה הייתם רוצים לנסות.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
                   href={
                     'https://wa.me/972525427474?text=' +
                     encodeURIComponent(
-                      'היי אלעד, ראינו את ההדגמה של המוח העסקי לארגונים ורוצים לשמוע עוד',
+                      'היי אלעד, ראינו את ההדגמה של המוח העסקי ורוצים לשמוע עוד',
                     )
                   }
                   target="_blank"
@@ -498,7 +517,7 @@ export default function BusinessBrainDemoPage() {
                   className="wow-press inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-[transform,background-color,color,opacity] duration-150 hover:shadow-xl hover:shadow-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  לדבר על הארגון שלכם
+                  לדבר עם אלעד
                 </a>
                 <Link
                   href="/products/business-brain"

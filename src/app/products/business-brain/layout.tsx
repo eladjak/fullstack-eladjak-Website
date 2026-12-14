@@ -1,21 +1,12 @@
 import type { Metadata } from "next";
-
+const title = "המוח העסקי | עוזר אישי ועסקי בוואטסאפ ובטלפון";
+const description =
+  "הקמה וליווי בעברית למיון מסמכים, זיכרון לפרויקט ומעקב אחר פניות. מענה קולי ושיחות תזכורת בפיילוט.";
 export const metadata: Metadata = {
-  title: "מוח עסקי, עוזר ניהול עסקי בוואטסאפ",
-  description:
-    "עוזר AI אישי בוואטסאפ שמכיר את העסק שלך: דו\"ח בוקר, תזכורות לידים וסיכום יום. ומאחוריו בן-אדם. הקמה מלאה + ליווי חודשי, החל מ-₪390 לחודש למייסדים.",
-  openGraph: {
-    title: "מוח עסקי, עוזר ניהול עסקי בוואטסאפ",
-    description:
-      "הסוכן האישי שמכיר את העסק שלך ועונה בוואטסאפ. מזכירה חלקית: ₪7,800 לחודש. המוח העסקי שלך: מ-₪390.",
-    images: ["/images/business-brain-hero.jpg"],
-  },
+  title,
+  description,
+  openGraph: { title, description, images: ["/images/brain-call.webp"] },
 };
-
-export default function BusinessBrainLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return children;
 }
