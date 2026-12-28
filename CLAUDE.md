@@ -161,3 +161,7 @@ This project follows the global iteration protocol:
 - Update `PROGRESS.md` every 10-15 exchanges
 - End every session with verification + HTML review
 - Non-negotiable: PROGRESS.md must be updated before session ends
+
+## Definition of done
+
+Record the outcome the user will be able to use, the evidence you will collect, and the checker before starting. Release requires green checks, one independent review followed by a live verification (preview for design), at phone and desktop sizes, and a rollback path. Money, access to personal data, destructive database changes, messages to people, and sign-in need that independent PASS on the final commit, a restorable backup where data changes, and a rollback ready before release. The same reviewer checks fixes only. After 30 minutes stuck or two attempts, record the blocker and move to the next task. Continue internal engine work through Shabbat, holidays, and overnight hours. Hold communication to people and any step that requires a person's decision. Record completion with evidence in the shared register.
